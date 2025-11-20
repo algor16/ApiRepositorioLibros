@@ -1,0 +1,6 @@
+@ApiRepositorioLibros_HostAddress = http://localhost:5072
+
+GET {{ApiRepositorioLibros_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

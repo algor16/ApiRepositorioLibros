@@ -1,0 +1,5 @@
+[Bb]in/
+[Oo]bj/
+*.json
+!appsettings.json
+Config/credenciales_drive.json
