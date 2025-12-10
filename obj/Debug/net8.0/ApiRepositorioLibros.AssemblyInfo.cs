@@ -11,10 +11,11 @@
 using System;
 using System.Reflection;
 
+[assembly: Microsoft.Extensions.Configuration.UserSecrets.UserSecretsIdAttribute("77eaf3b0-d25b-4dc0-b6d5-1ad167e223a6")]
 [assembly: System.Reflection.AssemblyCompanyAttribute("ApiRepositorioLibros")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0be8903b8ba5237173525d08421b251c287590a4")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c0eedac252f80214f4b8c52c3c285ab3878feeda")]
 [assembly: System.Reflection.AssemblyProductAttribute("ApiRepositorioLibros")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ApiRepositorioLibros")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

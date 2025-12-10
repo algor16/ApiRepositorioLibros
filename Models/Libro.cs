@@ -35,6 +35,9 @@ namespace ApiRepositorioLibros.Models
         [MaxLength(50)]
         public string? PortadaMimeType { get; set; } // "image/jpeg"
 
+        [MaxLength(20)] // Un ISBN-13 tiene 13 dígitos, con guiones unos 17. 20 es seguro.
+        public string? ISBN { get; set; }
+
         public DateTime FechaSubida { get; set; } = DateTime.UtcNow;
 
         // Relación con Usuario (Foreign Key)

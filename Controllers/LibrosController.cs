@@ -54,8 +54,24 @@ namespace ApiRepositorioLibros.Controllers
             }
         }
 
+        // GET: api/Libros/5
+        [HttpGet("{id}")]
+        public async Task<ActionResult<Libro>> GetLibro(int id)
+        {
+            var libro = await _context.Libros.FindAsync(id);
+
+            if (libro == null)
+            {
+                return NotFound();
+            }
+
+            return libro;
+        }
+
         // POST: api/libros
         // Recibe datos + Archivos
+        [DisableRequestSizeLimit] // 1. Desactiva el límite por defecto
+        [RequestFormLimits(MultipartBodyLengthLimit = 629145600)]
         [HttpPost]
         // [Authorize(Roles = "Admin")] <--- Descomentaremos esto en la siguiente fase
         public async Task<ActionResult<Libro>> SubirLibro([FromForm] LibroCreacionDto libroDto)
@@ -94,6 +110,7 @@ namespace ApiRepositorioLibros.Controllers
                 var nuevoLibro = new Libro
                 {
                     Titulo = libroDto.Titulo,
+                    ISBN = libroDto.ISBN,
                     Autor = libroDto.Autor,
                     Descripcion = libroDto.Descripcion,
                     DriveFileId = driveId, // <--- El ID que nos dio Google
@@ -116,6 +133,72 @@ namespace ApiRepositorioLibros.Controllers
                 var errorReal = dbEx.InnerException?.Message ?? dbEx.Message;
                 return StatusCode(500, $"Error Base de Datos: {errorReal}");
             }
+        }
+
+        // PUT: api/Libros/5
+        [DisableRequestSizeLimit]
+        [RequestFormLimits(MultipartBodyLengthLimit = 629145600)]
+        [HttpPut("{id}")]
+        public async Task<IActionResult> EditarLibro(int id, [FromForm] LibroEdicionDto libroDto)
+        {
+            var libro = await _context.Libros.FindAsync(id);
+            if (libro == null) return NotFound("Libro no encontrado");
+
+            // 1. Actualizamos textos siempre
+            libro.Titulo = libroDto.Titulo;
+            libro.Autor = libroDto.Autor;
+            libro.ISBN = libroDto.ISBN;
+            libro.Descripcion = libroDto.Descripcion;
+
+            // 2. Lógica para el ARCHIVO PDF/EPUB
+            if (libroDto.ArchivoLibro != null)
+            {
+                // A. Borrar el archivo viejo de Drive
+                await _driveService.EliminarArchivoAsync(libro.DriveFileId);
+
+                // B. Subir el nuevo
+                var extension = Path.GetExtension(libroDto.ArchivoLibro.FileName).ToLower().Replace(".", "");
+                var nuevoDriveId = await _driveService.SubirArchivoAsync(
+                    libroDto.ArchivoLibro,
+                    libroDto.Titulo + "." + extension
+                );
+
+                // C. Actualizar referencias en BD
+                libro.DriveFileId = nuevoDriveId;
+                libro.Formato = extension;
+                libro.MimeType = libroDto.ArchivoLibro.ContentType;
+            }
+
+            // 3. Lógica para la PORTADA
+            if (libroDto.ImagenPortada != null)
+            {
+                using (var memoryStream = new MemoryStream())
+                {
+                    await libroDto.ImagenPortada.CopyToAsync(memoryStream);
+                    libro.PortadaContenido = memoryStream.ToArray();
+                    libro.PortadaMimeType = libroDto.ImagenPortada.ContentType;
+                }
+            }
+            
+            await _context.SaveChangesAsync();
+            return Ok(libro);
+        }
+
+        // DELETE: api/Libros/5
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> EliminarLibro(int id)
+        {
+            var libro = await _context.Libros.FindAsync(id);
+            if (libro == null) return NotFound("Libro no encontrado");
+
+            // 1. Borrar de Google Drive
+            await _driveService.EliminarArchivoAsync(libro.DriveFileId);
+
+            // 2. Borrar de la Base de Datos
+            _context.Libros.Remove(libro);
+            await _context.SaveChangesAsync();
+
+            return NoContent(); // 204 No Content (Estándar para borrados)
         }
     }
 }

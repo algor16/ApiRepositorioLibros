@@ -15,9 +15,18 @@ namespace ApiRepositorioLibros.Services
         {
             _config = config;
 
-            // Obtenemos la ruta del archivo JSON y el ID de la carpeta desde appsettings
-            var fileName = _config["GoogleDrive:CredentialsFileName"];
-            _pathCredenciales = Path.Combine(env.ContentRootPath, fileName);
+            // CAMBIO IMPORTANTE:
+            // Antes: Construíamos la ruta buscando dentro de la carpeta del proyecto.
+            // Ahora: Leemos la ruta completa directamente desde la configuración (secrets.json).
+
+            _pathCredenciales = _config["GoogleDrive:RutaCredenciales"];
+
+            // Validación de seguridad para que no falle silenciosamente
+            if (string.IsNullOrEmpty(_pathCredenciales))
+            {
+                throw new Exception("La configuración 'GoogleDrive:RutaCredenciales' está vacía. Revisa tu secrets.json.");
+            }
+
             _folderId = _config["GoogleDrive:FolderId"];
         }
 
@@ -91,6 +100,21 @@ namespace ApiRepositorioLibros.Services
             await request.DownloadAsync(stream);
             stream.Position = 0;
             return stream;
+        }
+
+        public async Task EliminarArchivoAsync(string fileId)
+        {
+            var service = GetDriveService();
+            try
+            {
+                // Simplemente mandamos la orden de borrar
+                await service.Files.Delete(fileId).ExecuteAsync();
+            }
+            catch (Exception e)
+            {
+                // Si el archivo ya no existe en Drive, no queremos que rompa la API
+                Console.WriteLine($"Advertencia al borrar de Drive: {e.Message}");
+            }
         }
     }
 }

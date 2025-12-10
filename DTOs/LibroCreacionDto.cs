@@ -9,6 +9,7 @@ namespace ApiRepositorioLibros.DTOs
 
         public string? Autor { get; set; }
         public string? Descripcion { get; set; }
+        public string? ISBN { get; set; }
 
         [Required]
         public IFormFile ArchivoLibro { get; set; } // El PDF o EPUB

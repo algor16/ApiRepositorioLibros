@@ -2,7 +2,6 @@ C:\Users\Alvaro\Documents\Desarrollos\EditorialCG\Api\ApiRepositorioLibros\ApiRe
 C:\Users\Alvaro\Documents\Desarrollos\EditorialCG\Api\ApiRepositorioLibros\ApiRepositorioLibros\bin\Debug\net8.0\appsettings.json
 C:\Users\Alvaro\Documents\Desarrollos\EditorialCG\Api\ApiRepositorioLibros\ApiRepositorioLibros\bin\Debug\net8.0\ApiRepositorioLibros.staticwebassets.endpoints.json
 C:\Users\Alvaro\Documents\Desarrollos\EditorialCG\Api\ApiRepositorioLibros\ApiRepositorioLibros\bin\Debug\net8.0\ApiRepositorioLibros.exe
-C:\Users\Alvaro\Documents\Desarrollos\EditorialCG\Api\ApiRepositorioLibros\ApiRepositorioLibros\bin\Debug\net8.0\Config\credenciales_drive.json
 C:\Users\Alvaro\Documents\Desarrollos\EditorialCG\Api\ApiRepositorioLibros\ApiRepositorioLibros\bin\Debug\net8.0\ApiRepositorioLibros.deps.json
 C:\Users\Alvaro\Documents\Desarrollos\EditorialCG\Api\ApiRepositorioLibros\ApiRepositorioLibros\bin\Debug\net8.0\ApiRepositorioLibros.runtimeconfig.json
 C:\Users\Alvaro\Documents\Desarrollos\EditorialCG\Api\ApiRepositorioLibros\ApiRepositorioLibros\bin\Debug\net8.0\ApiRepositorioLibros.dll
@@ -143,3 +142,4 @@ C:\Users\Alvaro\Documents\Desarrollos\EditorialCG\Api\ApiRepositorioLibros\ApiRe
 C:\Users\Alvaro\Documents\Desarrollos\EditorialCG\Api\ApiRepositorioLibros\ApiRepositorioLibros\obj\Debug\net8.0\ApiRepositorioLibros.pdb
 C:\Users\Alvaro\Documents\Desarrollos\EditorialCG\Api\ApiRepositorioLibros\ApiRepositorioLibros\obj\Debug\net8.0\ApiRepositorioLibros.genruntimeconfig.cache
 C:\Users\Alvaro\Documents\Desarrollos\EditorialCG\Api\ApiRepositorioLibros\ApiRepositorioLibros\obj\Debug\net8.0\ref\ApiRepositorioLibros.dll
+C:\Users\Alvaro\Documents\Desarrollos\EditorialCG\Api\ApiRepositorioLibros\ApiRepositorioLibros\obj\Debug\net8.0\ApiRepositorioLibros.sourcelink.json
